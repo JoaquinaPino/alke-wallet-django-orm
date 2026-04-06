@@ -1,0 +1,26 @@
+{% extends 'web/base.html' %} 
+{% block title %}Eliminar Cliente | Alke Wallet{% endblock %}
+{% block content %} 
+<section class="d-flex justify-content-center align-items-center">
+    <div class="card shadow-lg p-4" style="width: 50rem">
+        <div class="card-body">
+            <div class="text-center mb-4">
+                <h2 class="mb-4 class-title">¿Estás seguro de que deseas eliminar a {{ cliente.name }}?</h2>
+            </div>
+            <form method="POST" action="">
+                {% csrf_token %}
+                <div class="d-grid">
+                    <p class="text-center">Esta acción no se puede deshacer y borrará su saldo de ${{ cliente.account_balance }}.</p>
+                </div>
+                <div class="text-center mb-4">
+                    <button type="submit" class="btn btn-danger text-center">Sí, eliminar permanentemente</button>
+                </div>
+                <div class="text-center mb-4">
+                    <a href="{% url 'listar-cliente' %}" class="btn btn-primary btn-sm text-center">No, cancelar</a>
+                </div>
+                
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

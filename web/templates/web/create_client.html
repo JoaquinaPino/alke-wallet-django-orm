@@ -1,0 +1,30 @@
+{% extends 'web/base.html' %} 
+{% block title %}Crear Cliente | Alke Wallet{% endblock %}
+{% block content %} 
+<section class="d-flex justify-content-center align-items-center">
+    <div class="card shadow-lg p-4" style="width: 40rem">
+        <div class="card-body">
+            <div class="text-center mb-4">
+                <h2 class="mb-4 class-title">Registro de Nuevo Cliente</h2>
+            </div>
+            <form method="POST" action="">
+                {% csrf_token %}
+                
+                {% if user_form.errors or client_form.errors %}
+                    <div class="alert alert-danger p-2 shadow-sm mb-4">
+                        <strong>¡Ups! Error de validación:</strong> Por favor, revisa que el nombre de usuario no exista ya, y que la contraseña tenga al menos 8 caracteres y no sea tan común.
+                    </div>
+                {% endif %}
+                
+                {{ user_form.as_p }}
+                <hr>
+                {{ client_form.as_p }}
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-primary">Crear mi cuenta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
